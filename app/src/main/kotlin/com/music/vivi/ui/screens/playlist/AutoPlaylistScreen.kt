@@ -356,6 +356,7 @@ fun AutoPlaylistScreen(
                                         SongSortType.CREATE_DATE -> R.string.sort_by_create_date
                                         SongSortType.NAME -> R.string.sort_by_name
                                         SongSortType.ARTIST -> R.string.sort_by_artist
+                                        SongSortType.DURATION -> R.string.sort_by_duration
                                         SongSortType.PLAY_TIME -> R.string.sort_by_play_time
                                     }
                                 },

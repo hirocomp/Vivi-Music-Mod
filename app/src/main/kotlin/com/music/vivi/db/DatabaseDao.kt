@@ -114,6 +114,8 @@ interface DatabaseDao {
                     }
             }
 
+        SongSortType.DURATION ->
+            songsByRowIdAsc().map { songs -> songs.sortedBy { it.song.duration } }
         SongSortType.PLAY_TIME -> songsByPlayTimeAsc()
     }.map { it.reversed(descending) }
 
@@ -164,6 +166,8 @@ interface DatabaseDao {
                     }
             }
 
+        SongSortType.DURATION ->
+            likedSongsByRowIdAsc().map { songs -> songs.sortedBy { it.song.duration } }
         SongSortType.PLAY_TIME -> likedSongsByPlayTimeAsc()
     }.map { it.reversed(descending) }
 
@@ -1131,6 +1135,8 @@ interface DatabaseDao {
             })
         }
 
+        SongSortType.DURATION ->
+            downloadedSongsByNameAsc().map { songs -> songs.sortedBy { it.song.duration } }
         SongSortType.PLAY_TIME -> downloadedSongsByPlayTimeAsc()
     }.map { it.reversed(descending) }
 
@@ -1196,6 +1202,8 @@ interface DatabaseDao {
                     }
             }
 
+        SongSortType.DURATION ->
+            uploadedSongsByRowIdAsc().map { songs -> songs.sortedBy { it.song.duration } }
         SongSortType.PLAY_TIME -> uploadedSongsByPlayTimeAsc()
     }.map { it.reversed(descending) }
 

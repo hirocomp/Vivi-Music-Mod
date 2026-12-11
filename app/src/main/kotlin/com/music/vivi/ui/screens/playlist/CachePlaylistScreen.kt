@@ -140,6 +140,7 @@ fun CachePlaylistScreen(
             SongSortType.ARTIST -> cachedSongs.sortedBy { song ->
                 song.artists.joinToString(separator = "") { it.name }
             }
+            SongSortType.DURATION -> cachedSongs.sortedBy { it.song.duration }
             SongSortType.PLAY_TIME -> cachedSongs.sortedBy { it.song.totalPlayTime }
         }
         if (sortDescending) sorted.reversed() else sorted
@@ -248,6 +249,7 @@ fun CachePlaylistScreen(
                                         SongSortType.CREATE_DATE -> R.string.sort_by_create_date
                                         SongSortType.NAME -> R.string.sort_by_name
                                         SongSortType.ARTIST -> R.string.sort_by_artist
+                                        SongSortType.DURATION -> R.string.sort_by_duration
                                         SongSortType.PLAY_TIME -> R.string.sort_by_play_time
                                     }
                                 },
